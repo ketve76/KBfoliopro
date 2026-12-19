@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Award, BookOpen, ChevronDown, GraduationCap, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CERTIFICATIONS, EDUCATION, EXPERIENCES } from '../data/portfolio';
@@ -12,6 +12,28 @@ const Journey: React.FC = () => {
     'oiq-coord': true,
     'builder-ai': true,
   });
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const railFillRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const updateRail = () => {
+      const container = timelineRef.current;
+      const fill = railFillRef.current;
+      if (!container || !fill) return;
+      const rect = container.getBoundingClientRect();
+      const viewportAnchor = window.innerHeight * 0.68;
+      const progress = Math.min(1, Math.max(0.08, (viewportAnchor - rect.top) / rect.height));
+      fill.style.transform = `scaleY(${progress})`;
+    };
+
+    updateRail();
+    window.addEventListener('scroll', updateRail, { passive: true });
+    window.addEventListener('resize', updateRail, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateRail);
+      window.removeEventListener('resize', updateRail);
+    };
+  }, []);
 
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -72,13 +94,19 @@ const Journey: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Kinetic Left-Rail Timeline */}
-        <div className="relative pl-6 sm:pl-9 mb-20 space-y-5">
-          {/* Luminous vertical rail */}
+        {/* Kinetic Left-Rail Timeline with scroll-linked luminous fill */}
+        <div ref={timelineRef} className="relative pl-6 sm:pl-9 mb-20 space-y-5">
+          {/* Static subtle base track */}
           <div
             aria-hidden="true"
-            className="absolute left-[7px] sm:left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-sky-400 via-indigo-400/50 to-white/10"
-          />
+            className="absolute left-[7px] sm:left-[11px] top-3 bottom-3 w-[2px] bg-white/[0.08] rounded-full overflow-hidden"
+          >
+            <div
+              ref={railFillRef}
+              style={{ transform: 'scaleY(0.15)' }}
+              className="w-full h-full origin-top bg-gradient-to-b from-sky-400 via-cyan-300 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-transform duration-150 ease-out"
+            />
+          </div>
 
           {EXPERIENCES.map((exp, idx) => {
             const isExpanded = Boolean(expandedIds[exp.id]);

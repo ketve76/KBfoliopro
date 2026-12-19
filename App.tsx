@@ -10,6 +10,7 @@ import AIChat from './components/AIChat';
 import ResumeModal from './components/ResumeModal';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import LegalNotice from './components/LegalNotice';
+import AmbientEffects from './components/AmbientEffects';
 import { useLanguage } from './i18n/LanguageContext';
 
 function App() {
@@ -33,7 +34,8 @@ function App() {
   const clearDemoRequest = useCallback(() => setDemoRequestProject(null), []);
 
   return (
-    <div className="bg-[#05070D] min-h-screen text-slate-100 antialiased">
+    <div className="bg-[#05070D] min-h-screen text-slate-100 antialiased relative">
+      <AmbientEffects />
       {/* Skip to main content link for keyboard accessibility */}
       <a
         href="#main-content"

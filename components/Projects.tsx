@@ -142,9 +142,9 @@ const Projects: React.FC<ProjectsProps> = ({ onRequestDemo }) => {
           </div>
         </Reveal>
 
-        {/* FEATURED BENTO HERO CARD (12 cols split) */}
+        {/* FEATURED BENTO HERO CARD (12 cols split) with orbiting liquid border */}
         <Reveal delayMs={60}>
-          <div className="mb-6 rounded-3xl p-[1px] bg-gradient-to-br from-emerald-400/25 via-sky-400/25 to-white/[0.06] shadow-[0_30px_80px_-28px_rgba(2,6,23,0.95)]">
+          <div className="mb-6 liquid-border-emerald rounded-3xl shadow-[0_30px_80px_-28px_rgba(2,6,23,0.95)]">
             <SpotlightCard
               as="article"
               spotlightColor={featuredAccent.spotlight}
@@ -237,7 +237,7 @@ const Projects: React.FC<ProjectsProps> = ({ onRequestDemo }) => {
                       <button
                         type="button"
                         onClick={() => openProject(featuredProject)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-xs sm:text-sm font-semibold hover:to-white transition-all cursor-pointer"
+                        className="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-xs sm:text-sm font-semibold hover:to-white transition-all cursor-pointer"
                       >
                         <span>{lang === 'fr' ? 'Explorer l’étude de cas' : 'Explore case study'}</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -267,6 +267,8 @@ const Projects: React.FC<ProjectsProps> = ({ onRequestDemo }) => {
               <Reveal key={project.id} delayMs={120 + idx * 90}>
                 <SpotlightCard
                   as="article"
+                  tilt
+                  tiltMaxDeg={2}
                   spotlightColor={accent.spotlight}
                   className="group h-full rounded-2xl overflow-hidden flex flex-col"
                 >

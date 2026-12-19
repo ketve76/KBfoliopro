@@ -270,9 +270,9 @@ const Contact: React.FC<ContactProps> = ({
             </div>
           </Reveal>
 
-          {/* Right Column: Framed Glass Form */}
+          {/* Right Column: Orbiting Liquid-Border Glass Form */}
           <Reveal delayMs={90} className="lg:col-span-7">
-            <div className="rounded-2xl p-[1px] bg-gradient-to-b from-sky-400/30 via-indigo-400/15 to-white/[0.06] shadow-[0_28px_70px_-24px_rgba(2,6,23,0.95)]">
+            <div className="liquid-border rounded-2xl shadow-[0_28px_70px_-24px_rgba(2,6,23,0.95)]">
               <div className="rounded-[15px] bg-[#0B101C]/95 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden">
                 {formStatus === 'success' && (
                   <div
@@ -443,7 +443,7 @@ const Contact: React.FC<ContactProps> = ({
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full py-3 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-sm font-semibold hover:to-white transition-all disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_28px_-8px_rgba(56,189,248,0.45)]"
+                    className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-sm font-semibold hover:to-white transition-all disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_28px_-8px_rgba(56,189,248,0.45)]"
                   >
                     {formStatus === 'sending' ? (
                       <>

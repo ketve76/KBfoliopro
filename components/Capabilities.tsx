@@ -14,6 +14,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { CAPABILITY_PILLARS, MCP_INTEGRATIONS, ROUTING_TIERS } from '../data/portfolio';
 import SpotlightCard from './SpotlightCard';
 import Reveal from './Reveal';
+import Magnetic from './Magnetic';
 
 const PILLAR_ICONS = [BarChart3, Cpu, Blocks];
 const PILLAR_SPOTLIGHTS = [
@@ -114,6 +115,8 @@ const Capabilities: React.FC = () => {
                 <Reveal key={pillar.number} delayMs={idx * 90}>
                   <SpotlightCard
                     as="article"
+                    tilt
+                    tiltMaxDeg={2.5}
                     spotlightColor={PILLAR_SPOTLIGHTS[idx]}
                     className="h-full rounded-2xl p-6 sm:p-7"
                   >
@@ -227,13 +230,25 @@ const Capabilities: React.FC = () => {
                 </div>
               </div>
 
-              {/* Animated Beam 1 */}
-              <div className="hidden md:block flex-1 h-px bg-white/[0.1] relative overflow-hidden">
-                <div className="animate-beam-flow absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
+              {/* Animated SVG Data Bus 1 */}
+              <div className="hidden md:flex flex-1 items-center" aria-hidden="true">
+                <svg viewBox="0 0 120 12" className="w-full h-3 overflow-visible">
+                  <line x1="0" y1="6" x2="120" y2="6" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                  <line
+                    x1="0"
+                    y1="6"
+                    x2="120"
+                    y2="6"
+                    stroke="#38BDF8"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="animate-dash-stream"
+                  />
+                </svg>
               </div>
 
               {/* Node 2: Router */}
-              <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/[0.14] to-indigo-500/[0.14] border border-sky-400/35 shrink-0 shadow-[0_0_24px_-10px_rgba(56,189,248,0.6)]">
+              <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/[0.16] to-indigo-500/[0.16] border border-sky-400/40 shrink-0 shadow-[0_0_28px_-10px_rgba(56,189,248,0.65)]">
                 <Sparkles className="w-4 h-4 text-sky-300 shrink-0" />
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
@@ -245,12 +260,21 @@ const Capabilities: React.FC = () => {
                 </div>
               </div>
 
-              {/* Animated Beam 2 */}
-              <div className="hidden md:block flex-1 h-px bg-white/[0.1] relative overflow-hidden">
-                <div
-                  style={{ animationDelay: '0.7s' }}
-                  className="animate-beam-flow absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-indigo-400 to-transparent"
-                />
+              {/* Animated SVG Data Bus 2 */}
+              <div className="hidden md:flex flex-1 items-center" aria-hidden="true">
+                <svg viewBox="0 0 120 12" className="w-full h-3 overflow-visible">
+                  <line x1="0" y1="6" x2="120" y2="6" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                  <line
+                    x1="0"
+                    y1="6"
+                    x2="120"
+                    y2="6"
+                    stroke="#818CF8"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="animate-dash-stream"
+                  />
+                </svg>
               </div>
 
               {/* Node 3: Active Destination */}
@@ -431,9 +455,9 @@ const Capabilities: React.FC = () => {
             </SpotlightCard>
           </div>
 
-          {/* Advisory Strip */}
+          {/* Advisory Strip with Liquid Emerald-Sky Border + Magnetic CTA */}
           <Reveal delayMs={120}>
-            <div className="mt-10 p-[1px] rounded-2xl bg-gradient-to-r from-emerald-400/30 via-sky-400/25 to-indigo-400/30">
+            <div className="mt-10 liquid-border-emerald rounded-2xl shadow-[0_24px_60px_-24px_rgba(2,6,23,0.9)]">
               <div className="rounded-[15px] bg-[#0B101B]/95 backdrop-blur-xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="flex items-start sm:items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 shadow-[0_0_24px_-8px_rgba(52,211,153,0.6)]">
@@ -452,14 +476,16 @@ const Capabilities: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <a
-                  href="#contact"
-                  onClick={scrollToContact}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-sm font-semibold hover:to-white transition-all whitespace-nowrap shrink-0 shadow-[0_0_24px_-8px_rgba(255,255,255,0.45)]"
-                >
-                  <span>{lang === 'fr' ? 'Discuter d’un mandat' : 'Discuss a project'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+                <Magnetic>
+                  <a
+                    href="#contact"
+                    onClick={scrollToContact}
+                    className="btn-sheen inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-white to-slate-200 text-slate-950 text-sm font-semibold hover:to-white transition-all whitespace-nowrap shrink-0 shadow-[0_0_24px_-8px_rgba(255,255,255,0.45)]"
+                  >
+                    <span>{lang === 'fr' ? 'Discuter d’un mandat' : 'Discuss a project'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </Magnetic>
               </div>
             </div>
           </Reveal>
