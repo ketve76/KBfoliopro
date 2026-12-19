@@ -1,36 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, Cambria, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #09090B;
-  --color-surface: #111114;
-  --color-surface-elevated: #16161B;
+  --color-obsidian: #05070D;
+  --color-obsidian-soft: #090D16;
+  --color-surface: #0D121F;
+  --color-surface-elevated: #12192B;
   --color-accent: #38BDF8;
-  --color-accent-strong: #0EA5E9;
+  --color-indigo-glow: #818CF8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
-    background-color: #09090B;
-    color: #FAFAFA;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-padding-top: 96px;
+    background-color: #05070D;
+    color: #F4F6FA;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #09090B;
-    color: #FAFAFA;
+    background-color: #05070D;
+    color: #F4F6FA;
     overflow-x: hidden;
   }
 
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
   ::selection {
-    background-color: rgba(56, 189, 248, 0.25);
-    color: #FAFAFA;
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #FFFFFF;
   }
 
   ::-webkit-scrollbar {
@@ -39,41 +45,154 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090B;
+    background: #05070D;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27272A;
+    background: #1E293B;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
+    background: #334155;
   }
 }
 
-/* Subtle executive architectural background texture */
-.bg-executive-grid {
+/* Tactile fine grain overlay for dark gradients (eliminates banding) */
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Architectural dotted/hairline grid */
+.bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.bg-hero-spotlight {
+/* Living volumetric aurora light field */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes auroraDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+.animate-aurora-slow {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDriftReverse 18s ease-in-out infinite;
+}
+
+/* Flowing pulse beam for the Hybrid AI Router diagram */
+@keyframes beamFlow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-flow {
+  animation: beamFlow 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle metallic text sheen for display headlines */
+.text-metallic {
+  background: linear-gradient(180deg, #FFFFFF 15%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-luminous-accent {
+  background: linear-gradient(110deg, #E0F2FE 0%, #38BDF8 45%, #818CF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Machined obsidian glass card */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(17, 23, 39, 0.78) 0%, rgba(10, 14, 24, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(18px);
+}
+
+/* Cursor-reactive spotlight surface */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(16, 22, 37, 0.76) 0%, rgba(9, 13, 22, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px -24px rgba(0, 0, 0, 0.85);
+  transition: border-color 240ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(125, 211, 252, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px -20px rgba(2, 6, 23, 0.95),
+    0 0 36px -18px rgba(56, 189, 248, 0.25);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
   background: radial-gradient(
-    ellipse 75% 55% at 50% -15%,
-    rgba(56, 189, 248, 0.11) 0%,
-    rgba(56, 189, 248, 0.03) 45%,
-    transparent 75%
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spotlight-color, rgba(56, 189, 248, 0.13)),
+    transparent 65%
   );
+  z-index: 0;
 }
 
-/* Smooth modal entry animation (replaces non-existent tailwindcss-animate classes) */
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Modal entrance */
 @keyframes modalFadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -82,7 +201,7 @@
 }
 
 .animate-modal-in {
-  animation: modalFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

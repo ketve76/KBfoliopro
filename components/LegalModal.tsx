@@ -30,30 +30,30 @@ const LegalModal: React.FC<Props> = ({ open, onClose, title, children }) => {
 
   return (
     <div
-      className="no-print fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-[100] bg-[#03050A]/88 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
       <div
-        className="bg-[#111114] border border-white/[0.12] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl animate-modal-in"
+        className="bg-[#0D121F] border border-white/[0.13] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-[#111114]/95 backdrop-blur border-b border-white/[0.08] px-6 py-4 flex justify-between items-center z-10">
-          <h2 id="legal-modal-title" className="text-xl font-semibold text-zinc-50">
+        <div className="sticky top-0 bg-[#0D121F]/95 backdrop-blur border-b border-white/[0.08] px-6 py-4 flex justify-between items-center z-10">
+          <h2 id="legal-modal-title" className="text-xl font-semibold text-white">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={lang === 'fr' ? 'Fermer' : 'Close'}
-            className="text-zinc-400 hover:text-white p-2 rounded-lg border border-white/[0.08] hover:border-white/[0.2] transition-colors cursor-pointer"
+            className="text-slate-400 hover:text-white p-2 rounded-lg border border-white/[0.1] hover:border-white/[0.25] transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
-        <div className="p-6 text-zinc-300 text-sm leading-relaxed space-y-4">
+        <div className="p-6 text-slate-300 text-sm leading-relaxed space-y-4">
           {children}
         </div>
       </div>

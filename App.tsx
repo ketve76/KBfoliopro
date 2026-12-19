@@ -33,7 +33,7 @@ function App() {
   const clearDemoRequest = useCallback(() => setDemoRequestProject(null), []);
 
   return (
-    <div className="bg-[#09090B] min-h-screen text-zinc-50 antialiased">
+    <div className="bg-[#05070D] min-h-screen text-slate-100 antialiased">
       {/* Skip to main content link for keyboard accessibility */}
       <a
         href="#main-content"
