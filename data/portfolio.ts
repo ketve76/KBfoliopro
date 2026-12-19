@@ -31,16 +31,16 @@ export const PERSONAL_INFO = {
     en: 'Montréal, QC',
   } satisfies Localized,
   roleTitle: {
-    fr: "Coordonnateur Données & Intelligence d'Affaires",
-    en: 'Data & Business Intelligence Coordinator',
+    fr: "Analyste gouvernance de données et intelligence d'affaires",
+    en: 'Data Governance & Business Intelligence Analyst',
   } satisfies Localized,
   organization: {
     fr: 'Ordre des ingénieurs du Québec (OIQ)',
     en: 'Ordre des ingénieurs du Québec (OIQ)',
   } satisfies Localized,
   department: {
-    fr: 'Direction Générale · Bureau de la performance org.',
-    en: 'Executive Office · Organizational Performance',
+    fr: "Bureau de l'efficience organisationnelle · Direction générale",
+    en: 'Office of Organizational Efficiency · Executive Management',
   } satisfies Localized,
   availability: {
     fr: 'Montréal · Bilingue FR/EN · Disponible pour mandats conseil',
@@ -54,8 +54,8 @@ export const HERO_COPY = {
     en: 'Data, Business Intelligence & AI Systems.',
   } satisfies Localized,
   subheadline: {
-    fr: "Coordonnateur Données & BI rattaché à la Direction Générale (OIQ) et architecte de systèmes IA. Fort d'un parcours hybride RH stratégique → Data → IA, je relie décisions exécutives, gouvernance analytique et produits logiciels en production.",
-    en: 'Data & BI Coordinator reporting to Executive Management (OIQ) and AI systems architect. With a hybrid Strategic HR → Data → AI track record, I bridge executive decisions, analytics governance, and production software.',
+    fr: "Analyste gouvernance de données et intelligence d'affaires au Bureau de l'efficience organisationnelle (Direction générale · OIQ) et architecte de systèmes IA. Fort d'un parcours hybride RH stratégique → Data → IA, je relie décisions exécutives, gouvernance analytique et produits logiciels en production.",
+    en: 'Data Governance & Business Intelligence Analyst in the Office of Organizational Efficiency (Executive Management · OIQ) and AI systems architect. With a hybrid Strategic HR → Data → AI track record, I bridge executive decisions, analytics governance, and production software.',
   } satisfies Localized,
   ctaPrimary: {
     fr: 'Explorer les projets',
@@ -75,8 +75,8 @@ export const HERO_COPY = {
   } satisfies Localized,
   profileCardRows: [
     {
-      label: { fr: 'Poste actuel', en: 'Current Role' },
-      value: { fr: 'Direction Générale · OIQ', en: 'Executive Office · OIQ' },
+      label: { fr: 'Rattachement', en: 'Department' },
+      value: { fr: "Bureau de l'efficience org. · DG", en: 'Organizational Efficiency · Exec' },
     },
     {
       label: { fr: 'Spécialité IA', en: 'AI Focus' },
@@ -484,29 +484,29 @@ export const EXPERIENCES: Experience[] = [
   {
     id: 'oiq-coord',
     role: {
-      fr: "Coordonnateur Données & Intelligence d'Affaires",
-      en: 'Data & Business Intelligence Coordinator',
+      fr: "Analyste gouvernance de données et intelligence d'affaires",
+      en: 'Data Governance & Business Intelligence Analyst',
     },
     company: {
-      fr: 'Ordre des ingénieurs du Québec (OIQ) — Direction Générale',
-      en: 'Ordre des ingénieurs du Québec (OIQ) — Executive Office',
+      fr: "Ordre des ingénieurs du Québec (OIQ) — Bureau de l'efficience organisationnelle (Direction générale)",
+      en: 'Ordre des ingénieurs du Québec (OIQ) — Office of Organizational Efficiency (Executive Management)',
     },
     location: { fr: 'Montréal, QC', en: 'Montréal, QC' },
     period: { fr: 'Juin 2025 – Présent', en: 'Jun 2025 – Present' },
     type: 'full-time',
     summary: {
-      fr: "Rôle stratégique au sein du Bureau de la performance organisationnelle (rattaché à la Direction Générale) : gouvernance des données, culture BI et pilotage exécutif.",
-      en: 'Strategic role within the Organizational Performance Office (reporting to Executive Management): data governance, BI adoption, and executive decision support.',
+      fr: "Rôle stratégique au sein du Bureau de l'efficience organisationnelle (rattaché à la Direction générale) : gouvernance des données, culture BI et pilotage exécutif.",
+      en: 'Strategic role within the Office of Organizational Efficiency (reporting to Executive Management): data governance, BI adoption, and executive decision support.',
     },
     highlights: {
       fr: [
-        'Membre du Bureau de la performance organisationnelle, rattaché directement à la Direction Générale.',
+        "Membre du Bureau de l'efficience organisationnelle, rattaché directement à la Direction générale.",
         'Coordination de la collecte, de la fiabilité et de la gouvernance des données pour les KPIs stratégiques.',
         'Soutien à la prise de décision exécutive via des tableaux de bord de performance orientés action.',
         'Interface directe entre besoins métiers, gouvernance organisationnelle et équipes TI.',
       ],
       en: [
-        'Member of the Organizational Performance Office reporting directly to Executive Management.',
+        'Member of the Office of Organizational Efficiency reporting directly to Executive Management.',
         'Coordinate data collection, quality, and governance across organization-wide strategic KPIs.',
         'Support executive decision-making through actionable performance dashboards.',
         'Bridge business priorities, governance standards, and IT delivery teams.',

@@ -105,8 +105,8 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
           {/* Core Summary */}
           <p className="text-sm leading-relaxed text-zinc-300 print:text-zinc-800">
             {lang === 'fr'
-              ? "Profil hybride Stratégie RH → Data & BI → Orchestration IA. Rattaché à la Direction Générale de l'Ordre des ingénieurs du Québec (OIQ), je pilote la gouvernance des données et la culture BI tout en concevant des systèmes multi-LLM (Claude, Gemini, modèles locaux) et des produits SaaS de bout en bout. Bilingue français / anglais."
-              : 'Hybrid Strategic HR → Data & BI → AI Orchestration specialist. Reporting to Executive Management at the Ordre des ingénieurs du Québec (OIQ), I lead data governance and BI adoption while architecting multi-LLM systems (Claude, Gemini, local open-weights models) and full-stack SaaS applications. Bilingual French / English.'}
+              ? "Profil hybride Stratégie RH → Data & BI → Orchestration IA. Analyste gouvernance de données et intelligence d'affaires au Bureau de l'efficience organisationnelle (rattaché à la Direction générale de l'OIQ), je pilote la gouvernance des données et la culture BI tout en concevant des systèmes multi-LLM (Claude, Gemini, modèles locaux) et des produits SaaS de bout en bout. Bilingue français / anglais."
+              : 'Hybrid Strategic HR → Data & BI → AI Orchestration specialist. Data Governance & Business Intelligence Analyst in the Office of Organizational Efficiency (reporting to Executive Management at OIQ), I drive data governance and BI adoption while architecting multi-LLM systems (Claude, Gemini, local open-weights models) and full-stack SaaS applications. Bilingual French / English.'}
           </p>
 
           {/* Experience */}

@@ -1,6 +1,6 @@
 # Kevin Brunez — Portfolio Professionnel (v2)
 
-> **Coordonnateur Données & Intelligence d'Affaires (OIQ) · Architecte Systèmes IA · Montréal**
+> **Analyste gouvernance de données et intelligence d'affaires (OIQ · Bureau de l'efficience organisationnelle, Direction générale) · Architecte Systèmes IA · Montréal**
 
 Portfolio bilingue **FR / EN** conçu avec une direction artistique *Executive Dark* minimaliste, compilé avec Vite 6 + Tailwind CSS v4 et déployé sur Netlify.
 
