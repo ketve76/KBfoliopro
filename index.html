@@ -1,137 +1,80 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio de Kevin Brunez — Data Analyst, Expert IA & Web3 basé à Montréal." />
-    <meta name="theme-color" content="#050505" />
+    <title>Kevin Brunez — Data, Business Intelligence &amp; Systèmes IA</title>
+    <meta
+      name="description"
+      content="Portfolio professionnel de Kevin Brunez — Coordonnateur Données & BI à l'OIQ (Montréal), architecte d'orchestration multi-LLM et créateur de produits SaaS."
+    />
+    <meta name="author" content="Kevin Brunez" />
+    <meta name="theme-color" content="#09090B" />
     <meta name="robots" content="index, follow" />
-    <title>Portfolio | Kevin Brunez · Data Analyst &amp; AI Expert</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Privacy-friendly font hosting (Bunny Fonts, GDPR-compliant drop-in for Google Fonts) -->
-    <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link href="https://fonts.bunny.net/css?family=inter:300,400,600,800|jetbrains-mono:400,700&display=swap" rel="stylesheet" />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-            },
-            colors: {
-              cyber: {
-                primary: '#00f0ff',
-                secondary: '#7000df',
-                dark: '#0a0a0a',
-                glass: 'rgba(255, 255, 255, 0.05)',
-              }
-            },
-            animation: {
-              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'float': 'float 6s ease-in-out infinite',
-              'scrolldown': 'scrolldown 2s infinite',
-            },
-            keyframes: {
-              float: {
-                '0%, 100%': { transform: 'translateY(0)' },
-                '50%': { transform: 'translateY(-20px)' },
-              },
-              scrolldown: {
-                '0%': { transform: 'translateY(0)', opacity: '0' },
-                '40%': { opacity: '1' },
-                '80%': { transform: 'translateY(10px)', opacity: '0' },
-                '100%': { opacity: '0' },
-              },
-              fadeIn: {
-                '0%': { opacity: '0', transform: 'translateY(10px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-      body { background-color: #050505; color: #ffffff; }
-      ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: #0a0a0a; }
-      ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-      ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+    <link rel="canonical" href="https://kbfoliopro.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-      .glitch-wrapper { position: relative; display: inline-block; }
-      .glitch-text { position: relative; }
-      .glitch-text::before, .glitch-text::after {
-        content: attr(data-text);
-        position: absolute; top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: #050505;
-      }
-      .glitch-text::before {
-        left: 2px;
-        text-shadow: -1px 0 #00f0ff;
-        clip: rect(24px, 550px, 90px, 0);
-        animation: glitch-anim-2 3s infinite linear alternate-reverse;
-      }
-      .glitch-text::after {
-        left: -2px;
-        text-shadow: -1px 0 #7000df;
-        clip: rect(85px, 550px, 140px, 0);
-        animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
-      }
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kevin Brunez" />
+    <meta property="og:url" content="https://kbfoliopro.netlify.app/" />
+    <meta property="og:title" content="Kevin Brunez — Data, Business Intelligence &amp; Systèmes IA" />
+    <meta
+      property="og:description"
+      content="Coordonnateur Données & BI (OIQ · Direction Générale) et architecte de systèmes IA hybrides Cloud/Local. Profil bilingue FR/EN basé à Montréal."
+    />
+    <meta property="og:image" content="https://kbfoliopro.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-      .glitch-img-container { position: relative; overflow: hidden; }
-      .glitch-img-container::before, .glitch-img-container::after {
-        content: ''; position: absolute; top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: inherit; pointer-events: none; opacity: 0;
-        mix-blend-mode: hard-light; transition: opacity 0.3s;
-        z-index: 30;
-      }
-      .glitch-img-container:hover::before {
-        background-image: url('/profile.jpg');
-        background-size: cover;
-        opacity: 0.8;
-        animation: glitch-anim-1 0.4s infinite linear alternate-reverse;
-        transform: translate(-5px, 0);
-        filter: drop-shadow(5px 0 0 #00f0ff);
-      }
-      .glitch-img-container:hover::after {
-        background-image: url('/profile.jpg');
-        background-size: cover;
-        opacity: 0.8;
-        animation: glitch-anim-2 0.4s infinite linear alternate-reverse;
-        transform: translate(5px, 0);
-        filter: drop-shadow(-5px 0 0 #7000df);
-      }
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kevin Brunez — Data, Business Intelligence &amp; Systèmes IA" />
+    <meta
+      name="twitter:description"
+      content="Coordonnateur Données & BI (OIQ · Montréal) et architecte d'orchestration multi-LLM."
+    />
+    <meta name="twitter:image" content="https://kbfoliopro.netlify.app/og-image.png" />
 
-      @keyframes glitch-anim-1 {
-        0% { clip-path: inset(20% 0 80% 0); }
-        20% { clip-path: inset(60% 0 10% 0); }
-        40% { clip-path: inset(10% 0 50% 0); }
-        60% { clip-path: inset(80% 0 5% 0); }
-        80% { clip-path: inset(30% 0 40% 0); }
-        100% { clip-path: inset(50% 0 30% 0); }
-      }
-      @keyframes glitch-anim-2 {
-        0% { clip-path: inset(10% 0 60% 0); }
-        20% { clip-path: inset(30% 0 20% 0); }
-        40% { clip-path: inset(70% 0 10% 0); }
-        60% { clip-path: inset(20% 0 50% 0); }
-        80% { clip-path: inset(60% 0 10% 0); }
-        100% { clip-path: inset(40% 0 30% 0); }
-      }
-    </style>
-    <script type="importmap">
+    <!-- Privacy-friendly font hosting (Bunny Fonts, EU, GDPR-compliant) -->
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link
+      href="https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD Person) -->
+    <script type="application/ld+json">
       {
-        "imports": {
-          "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-          "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-          "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-          "react/": "https://esm.sh/react@^19.2.3/",
-          "react": "https://esm.sh/react@^19.2.3"
-        }
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kevin Brunez",
+        "jobTitle": "Coordonnateur Données & Intelligence d'Affaires",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Ordre des ingénieurs du Québec (OIQ)"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Montréal",
+          "addressRegion": "QC",
+          "addressCountry": "CA"
+        },
+        "url": "https://kbfoliopro.netlify.app/",
+        "sameAs": [
+          "https://www.linkedin.com/in/kevin-brunez-434121263/",
+          "https://github.com/ketve76"
+        ],
+        "knowsAbout": [
+          "Business Intelligence",
+          "Microsoft Power BI",
+          "Data Governance",
+          "Multi-LLM AI Orchestration",
+          "React",
+          "TypeScript",
+          "Python",
+          "Web3 Analytics"
+        ]
       }
     </script>
   </head>

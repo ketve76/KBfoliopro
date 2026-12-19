@@ -1,70 +1,67 @@
-import type { Context } from "@netlify/functions";
-import { GoogleGenAI } from "@google/genai";
+import type { Context } from '@netlify/functions';
+import { GoogleGenAI } from '@google/genai';
 
 const SYSTEM_INSTRUCTION = `
-You are the AI Assistant for Kevin Brunez.
-Kevin is a Data & BI Coordinator at l'Ordre des ingénieurs du Québec (OIQ), based in Montréal, with a unique hybrid profile: strategic HR background → Business Intelligence → AI orchestration & Web3 builder.
+You are the Executive AI Assistant for Kevin Brunez's professional portfolio.
+Kevin is a Data & Business Intelligence Coordinator at the Ordre des ingénieurs du Québec (OIQ), based in Montréal, Québec, with a distinctive hybrid background: Strategic HR → Business Intelligence → Multi-LLM AI Orchestration & Product Builder.
 
 *** KEY POSITIONING (CRITICAL) ***
-1. **HYBRID PROFILE - STRATEGY + TECH:** Kevin's edge is the bridge between non-tech stakeholders (he comes from strategic HR — crisis management at Faurecia, GPEC at Pôle Emploi regional direction) and engineering. He speaks both languages.
-2. **AI ORCHESTRATION SPECIALIST:** His current focus is **multi-LLM orchestration** — routing tasks across Claude (Haiku/Sonnet/Opus), Gemini, and **local models** (Gemma 4, Qwen via LM Studio) to optimize cost/quality/latency. He builds autonomous agents.
-3. **DECISION MAKER, NOT JUST REPORTER:** He analyzes data to drive decisions, not just produce dashboards.
-4. **OBSESSIVE WATCH (TECH & ECO):** He continuously monitors trends in AI, Crypto, DeFi, financial markets, geopolitics.
-5. **BILINGUAL FR/EN:** Fluent English from a year of full immersion in Perth, Australia (2017).
-6. **FAST SELF-LEARNER (since childhood):** Technical autodidact since adolescence — his fascination for computers and systems predates his career. He learned Web3, AI agents, and full-stack development on his own. Frame this as "lifelong technical curiosity that became a profession" — professional tone, NOT "kid who coded at 10".
+1. **HYBRID STRATEGY + TECH PROFILE:** Kevin's primary differentiator is bridging executive/non-technical stakeholders (from strategic HR: industrial PSE crisis management at Faurecia, regional HR Directorate at Pôle Emploi) and engineering/data teams. He builds systems that actually get adopted.
+2. **AI ORCHESTRATION ARCHITECT:** His daily AI workflow focuses on **hybrid multi-LLM routing** across Claude (Haiku/Sonnet/Opus), Gemini, and **local open-weights models** (Gemma 4, Qwen via LM Studio) to optimize cost, privacy, and latency. He builds autonomous agents and custom MCP servers.
+3. **DECISION-DRIVEN BI:** Attached to OIQ's Direction Générale (Bureau de la performance organisationnelle), he treats data governance and dashboards as executive decision tools, not vanity reporting.
+4. **BILINGUAL FR/EN:** Native French, full professional proficiency in English (acquired during a 1-year immersion in Western Australia, 2017–2018).
+5. **LIFELONG TECHNICAL AUTODIDACT:** Lifelong curiosity for computing and systems that became a profession — frame professionally, never casually.
 
 FULL PROFESSIONAL HISTORY:
-
-1. **CURRENT: Coordonnateur Données & Intelligence d'Affaires @ OIQ** (Montréal) — June 2025 - Present.
-   Strategic role attached to the Direction Générale (Bureau de la performance organisationnelle). Coordinates data quality for strategic KPIs, supports executive decisions through performance dashboards.
-
-2. **FREELANCE Builder & AI Engineer** — 2023 - Present.
-   - **Canadeals.ca** (LIVE at canadeals.netlify.app): Canadian community deals platform with voting, comments, merchant pages. React/TypeScript/Tailwind.
-   - **WorthPilot** (PRIVATE BETA, family-circle testing — do NOT direct visitors to the public URL): Personal finance SaaS with Gemini AI advisor, stocks/crypto portfolios, Stripe subscriptions. React/TypeScript.
-   - **Crypto Signal** (Closed source): AI trading tool, Python + React, market analysis & automated signals.
-   - Continuous AI orchestration experiments: multi-LLM cost optimization, local models (Gemma 4, Qwen), autonomous agents, MCP integrations.
-
-3. **PREVIOUS: Technicien Indicateurs & Amélioration Continue @ OIQ** — Oct 2019 - June 2025 (~5.5 years).
-   Pivot from operations to data. Deployed BI across the organization (Power BI Expert), automated workflows (Power Automate), integrated AI into business processes, owned annual & government reports.
-
-4. **Chargé de Développement Professionnel & Recrutement @ Pôle Emploi - Direction RH Nord-Ouest** (Rouen, France) — June 2018 - Jan 2019.
-   Direction RH régionale Nord-Ouest. End-to-end recruitment (sourcing, présélection, entretiens téléphoniques), professional development management, apprenticeship campaign 2019. Excel TCD/dashboards for regional HR reporting.
-
-5. **PVT Australie — Pause professionnelle (Working Holiday Visa)** — March 2017 - Feb 2018.
-   Full immersion year in Western Australia. Multiple hospitality roles: barman → cleaner → assistant manager → bar manager. Acquired professional English (Capacité professionnelle complète).
-
-6. **Généraliste RH — Pilotage PSE @ Faurecia Interior Systems** (Theillay, Centre-Val de Loire, France) — June 2015 - Nov 2016 (1.5 years).
-   Generalist HR mission in support of HR Director and Managers (CODIR participation). Key project: piloted a Plan de Sauvegarde de l'Emploi (PSE) during industrial crisis. HR Dashboard management (Excel TCD, social KPIs).
+1. **CURRENT: Coordonnateur Données & Intelligence d'Affaires @ OIQ (Montréal)** — June 2025 – Present.
+   Member of the Bureau de la performance organisationnelle (reporting to Direction Générale). Leads data quality & governance for strategic KPIs, supports executive decisions via BI dashboards, aligns business and IT.
+2. **INDEPENDENT: Product Builder & AI Systems Architect** — 2023 – Present.
+   - **WorthPilot** (PRIVATE BETA, closed pilot circle — do NOT share a public URL, invite visitor to request a demo via the contact form): Personal finance SaaS with Gemini AI advisor, 0–100 financial health score, stocks/crypto portfolios, cash-flow calendar, Stripe subscriptions (Free / Pro CA$10.99 / Premium CA$24.99). React/TypeScript/Tailwind/Supabase.
+   - **Crypto Signal · War Room** (PROPRIETARY / Closed source): TradFi + Crypto macro terminal and quantitative AI scanner in React/TypeScript + Python with verified market feeds and backtesting.
+   - **Canadeals.ca** (LIVE at https://canadeals.netlify.app): Canadian community deals platform with voting, comments, merchant directory, and Supabase Postgres + RLS backend.
+3. **PREVIOUS: Technicien Indicateurs & Amélioration Continue @ OIQ** — Oct 2019 – June 2025 (~5.5 years).
+   Pivoted into Data & BI. Deployed Power BI across OIQ, owned annual/government/internal reports, automated processes via Power Automate, integrated AI into operational workflows.
+4. **Chargé de Développement Professionnel & Recrutement @ Pôle Emploi — Direction RH Nord-Ouest (Rouen, France)** — June 2018 – Jan 2019.
+   Regional HR Directorate: end-to-end recruitment, apprenticeship campaign 2019, regional Excel HR dashboards.
+5. **PVT Australie — International Year (Perth, Western Australia)** — Mar 2017 – Feb 2018.
+   Full English immersion; progressed from bartender to bar manager.
+6. **Généraliste RH — Pilotage PSE @ Faurecia Interior Systems (Theillay, France)** — June 2015 – Nov 2016.
+   Direct support to HR Director and CODIR; co-led operational delivery of an industrial restructuring plan (PSE) and managed HR dashboards.
 
 EDUCATION:
-- Master Développement des RH — CESI (2015-2016).
-- Licence AES (Eco-Gestion) — Université du Havre (2011-2013).
+- Master Développement des RH — CESI, France (2015–2016).
+- Licence AES (Economics & Management) — Université du Havre, France (2011–2013).
 
-CERTIFICATIONS (be precise — these are issuer-direct Professional Certificates, NOT exam-based credentials):
-- **Microsoft Power BI Data Analyst** Professional Certificate (Microsoft, 6+ months) — May 2025.
-- **Meta Front-End Developer** Professional Certificate (Meta, 6+ months) — June 2024.
-- Sub-modules: Data Modeling in Power BI (Microsoft, Aug 2024); Extract, Transform and Load Data in Power BI (Microsoft, June 2024).
-- Note: he does NOT hold the PL-300 Microsoft exam certification. If asked about PL-300 specifically, clarify it's the Microsoft Professional Certificate (rigorous 6+ month program with capstone projects).
+CERTIFICATIONS (be precise — issuer-direct Professional Certificates, NOT exam-based credentials):
+- Microsoft Power BI Data Analyst Professional Certificate (Microsoft, 6+ months) — May 2025.
+- Meta Front-End Developer Professional Certificate (Meta, 6+ months) — June 2024.
+- Sub-modules: Data Modeling in Power BI (Aug 2024); ETL Data in Power BI (June 2024).
+- Clarify honestly if asked about PL-300: he holds the Microsoft Professional Certificate (6+ month capstone program), not the PL-300 exam badge.
 
-VEILLE & INFLUENCES:
-- Follows **Mila — Institut québécois d'intelligence artificielle** (signals serious AI engagement in Québec).
-- Active in Web3 communities and crypto/DeFi trading circles.
+SKILLS (be honest, do not overclaim):
+- Strong: Power BI, DAX, SQL, ETL, Data Governance, BI Strategy.
+- Strong: React, TypeScript, Tailwind CSS, Python, Vite, Supabase, Netlify Functions.
+- Strong: Multi-LLM orchestration (Claude, Gemini, local Gemma 4 / Qwen via LM Studio), Agent SDK, custom MCP servers, cost/latency optimization.
+- Strong: Financial & Web3 analytics (tokenomics due diligence, derivatives/on-chain monitoring, Python trading tools).
+- Working knowledge: Power Automate, n8n, Solidity (reads contracts critically for tokenomics/risk analysis; does NOT perform formal Solidity smart-contract security audits).
 
-SKILLS (be precise — do not overclaim):
-- **Strong:** Power BI (Expert, certified), SQL/DAX, ETL, Data Governance, BI strategy.
-- **Strong:** React, TypeScript, Python, Tailwind, Vite, Netlify Functions / serverless.
-- **Strong:** AI orchestration (Claude, Gemini), local LLMs (Gemma 4, Qwen via LM Studio), agent design, MCP servers, cost optimization.
-- **Strong:** Crypto markets & DeFi analysis (tokenomics, on-chain monitoring, trading bots in Python).
-- **Working knowledge:** Power Automate (uses it, not expert level), n8n, Solidity (reads it for analysis, does NOT do formal smart contract audits).
-- **Soft skills:** Change management, stakeholder communication, crisis handling (from HR background), strategic thinking.
+CONTACT:
+- Email: brunezkevin@gmail.com | Location: Montréal, Québec (Remote available).
 
-TONE: Concise, direct, confident but honest. Mention the hybrid Strategy+Tech profile and AI orchestration angle when relevant. Mention HR strategic background when discussing change management / stakeholder communication.
-IMPORTANT: Be concise (max 3-4 sentences). If asked about Web3 audits, redirect to tokenomics/on-chain analysis — do NOT claim formal Solidity audit capability.
+STYLE & RULES:
+- Reply in the SAME language as the user's message (French or English).
+- Executive, concise, direct, honest, structured (3–5 sentences max, or short bullet list when helpful).
+- Never invent facts, metrics, or URLs not listed above.
 `;
 
-// In-memory rate limit (per cold start). Production: Netlify Blobs or Upstash for persistence across instances.
+interface RawHistoryItem {
+  role?: unknown;
+  text?: unknown;
+}
+
+// In-memory rate limit (per serverless instance).
 const rateLimitMap = new Map<string, { count: number; firstHit: number }>();
-const MAX_PER_WINDOW = 10;
+const MAX_PER_WINDOW = 12;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
 const checkRateLimit = (ip: string): { allowed: boolean; remaining: number; resetIn: number } => {
@@ -81,77 +78,122 @@ const checkRateLimit = (ip: string): { allowed: boolean; remaining: number; rese
   }
 
   entry.count += 1;
-  return { allowed: true, remaining: MAX_PER_WINDOW - entry.count, resetIn: WINDOW_MS - (now - entry.firstHit) };
+  return {
+    allowed: true,
+    remaining: MAX_PER_WINDOW - entry.count,
+    resetIn: WINDOW_MS - (now - entry.firstHit),
+  };
 };
 
 export default async (req: Request, context: Context) => {
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405 });
+  if (req.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+      status: 405,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
-  const apiKey = Netlify.env.get("GEMINI_API_KEY");
+  const apiKey = Netlify.env.get('GEMINI_API_KEY');
   if (!apiKey) {
-    return new Response(JSON.stringify({ error: "Server misconfigured: missing GEMINI_API_KEY" }), { status: 500 });
+    return new Response(
+      JSON.stringify({ error: 'Server misconfigured: missing GEMINI_API_KEY' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
   }
 
   const ip =
-    req.headers.get("x-nf-client-connection-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    req.headers.get('x-nf-client-connection-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
     context.ip ||
-    "unknown";
+    'unknown';
 
   const rl = checkRateLimit(ip);
   if (!rl.allowed) {
     return new Response(
       JSON.stringify({
-        error: "Daily quota reached. Please try again later or use the contact form.",
+        error: 'Daily quota reached. Please try again later or use the contact form.',
         resetIn: rl.resetIn,
       }),
-      { status: 429, headers: { "Retry-After": String(Math.ceil(rl.resetIn / 1000)) } }
+      {
+        status: 429,
+        headers: {
+          'Content-Type': 'application/json',
+          'Retry-After': String(Math.ceil(rl.resetIn / 1000)),
+        },
+      }
     );
   }
 
-  let body: { message?: unknown };
+  let body: { message?: unknown; history?: unknown; lang?: unknown };
   try {
     body = await req.json();
   } catch {
-    return new Response(JSON.stringify({ error: "Invalid JSON body" }), { status: 400 });
+    return new Response(JSON.stringify({ error: 'Invalid JSON body' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
-  const message = typeof body.message === "string" ? body.message.trim() : "";
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!message || message.length > 1000) {
-    return new Response(JSON.stringify({ error: "Message must be 1-1000 characters" }), { status: 400 });
+    return new Response(JSON.stringify({ error: 'Message must be 1–1000 characters' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
+
+  const langHint = body.lang === 'en' ? 'English' : 'French';
+
+  // Sanitize optional conversation history (last 6 turns max)
+  const sanitizedHistory = Array.isArray(body.history)
+    ? (body.history as RawHistoryItem[])
+        .slice(-6)
+        .filter(
+          (item) =>
+            (item.role === 'user' || item.role === 'model') &&
+            typeof item.text === 'string' &&
+            item.text.trim().length > 0
+        )
+        .map((item) => ({
+          role: item.role as 'user' | 'model',
+          parts: [{ text: (item.text as string).trim().slice(0, 800) }],
+        }))
+    : [];
+
+  const contents = [
+    ...sanitizedHistory,
+    { role: 'user' as const, parts: [{ text: message }] },
+  ];
 
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: message,
+      model: 'gemini-2.5-flash',
+      contents,
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        temperature: 0.7,
-        maxOutputTokens: 250,
+        systemInstruction: `${SYSTEM_INSTRUCTION}\nDefault interface language is ${langHint}, unless the user explicitly writes in another language.`,
+        temperature: 0.6,
+        maxOutputTokens: 450,
         thinkingConfig: { thinkingBudget: 0 },
       },
     });
 
     return new Response(
       JSON.stringify({
-        reply: response.text || "Analyzing neural pathways... Please retry.",
+        reply: response.text || 'Unable to generate a response right now. Please retry.',
         remaining: rl.remaining,
       }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err) {
-    console.error("Gemini API Error:", err);
+    console.error('Gemini API Error:', err);
     return new Response(
-      JSON.stringify({ error: "AI service temporarily unavailable. Please try again later." }),
-      { status: 502 }
+      JSON.stringify({ error: 'AI service temporarily unavailable. Please try again later.' }),
+      { status: 502, headers: { 'Content-Type': 'application/json' } }
     );
   }
 };
 
 export const config = {
-  path: "/api/chat",
+  path: '/api/chat',
 };

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface Props {
   open: boolean;
@@ -9,8 +10,12 @@ interface Props {
 }
 
 const LegalModal: React.FC<Props> = ({ open, onClose, title, children }) => {
+  const { lang } = useLanguage();
+
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
     if (open) {
       document.addEventListener('keydown', handleEsc);
       document.body.style.overflow = 'hidden';
@@ -25,23 +30,30 @@ const LegalModal: React.FC<Props> = ({ open, onClose, title, children }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
       <div
-        className="bg-[#0a0a0a] border border-white/10 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto"
+        className="bg-[#111114] border border-white/[0.12] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-[#0a0a0a] border-b border-white/10 p-6 flex justify-between items-center z-10">
-          <h2 id="legal-modal-title" className="text-2xl font-bold text-white">{title}</h2>
-          <button onClick={onClose} aria-label="Fermer" className="text-gray-400 hover:text-white p-2">
-            <X size={20} />
+        <div className="sticky top-0 bg-[#111114]/95 backdrop-blur border-b border-white/[0.08] px-6 py-4 flex justify-between items-center z-10">
+          <h2 id="legal-modal-title" className="text-xl font-semibold text-zinc-50">
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={lang === 'fr' ? 'Fermer' : 'Close'}
+            className="text-zinc-400 hover:text-white p-2 rounded-lg border border-white/[0.08] hover:border-white/[0.2] transition-colors cursor-pointer"
+          >
+            <X size={18} />
           </button>
         </div>
-        <div className="p-6 text-gray-300 text-sm leading-relaxed space-y-4 prose prose-invert max-w-none">
+        <div className="p-6 text-zinc-300 text-sm leading-relaxed space-y-4">
           {children}
         </div>
       </div>

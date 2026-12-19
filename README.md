@@ -1,78 +1,56 @@
-# Portfolio - Kevin Brunez 🚀
+# Kevin Brunez — Portfolio Professionnel (v2)
 
-> **Data Analyst · Conseiller Numérique · Expert IA & Web3**
+> **Coordonnateur Données & Intelligence d'Affaires (OIQ) · Architecte Systèmes IA · Montréal**
 
-Code source du portfolio professionnel de Kevin Brunez : démonstration d'une expertise hybride **Stratégie Business + Tech Avancée (IA / Blockchain)**.
+Portfolio bilingue **FR / EN** conçu avec une direction artistique *Executive Dark* minimaliste, compilé avec Vite 6 + Tailwind CSS v4 et déployé sur Netlify.
 
-## 🌟 Fonctionnalités
+## Points clés
 
-- **Design cyberpunk / glassmorphism** — animations fluides, effets glitch.
-- **Assistant IA (Nexus AI)** — chatbot Gemini, **clé API jamais exposée au navigateur** (Netlify Function `/api/chat`).
-- **Rate-limit côté serveur** — 10 messages / 24h par IP, infalsifiable.
-- **Formulaire de contact fonctionnel** — branché sur Netlify Forms + honeypot anti-spam.
-- **Conformité Loi 25 (Québec) / RGPD (UE)** — politique de confidentialité, mentions légales, bandeau consentement, consent gate avant l'envoi de messages à Google Gemini.
-- **Polices privacy-friendly** — Bunny Fonts (UE, sans tracking) au lieu de Google Fonts.
-- **Headers de sécurité** — CSP, HSTS, X-Frame-Options, Permissions-Policy.
+- **Identité sobre & executive** — palette graphite haute lisibilité (WCAG AA/AAA), typographie `Inter` + `JetBrains Mono` (Bunny Fonts UE), respect de `prefers-reduced-motion`.
+- **Vrai bilinguisme FR / EN** — bascule instantanée sur tout le site, les études de cas, le CV imprimable, le formulaire, les mentions légales et l'assistant IA.
+- **Études de cas structurées** — *Problème → Architecture → Résultat*, galerie clavier (`←` / `→` / `Escape`) et flux « Demander une démo » pré-rempli.
+- **Architecture IA hybride interactive** — démonstration du routage multi-LLM Cloud + Local (Claude, Gemini, Gemma 4, Qwen) et couche MCP.
+- **CV exécutif imprimable / export PDF** — vue dédiée `@media print` directement depuis la barre de navigation.
+- **Assistant IA sécurisé (`/api/chat`)** — Gemini 2.5 Flash côté serveur (`GEMINI_API_KEY` jamais exposée au client), historique multi-tours, prompts suggérés et rate-limit serveur.
+- **Sécurité & conformité Loi 25 / RGPD** — CSP stricte sans `'unsafe-eval'` ni CDN Tailwind, HSTS, formulaire Netlify Forms + honeypot, zéro cookie de tracking.
 
-## 🛠 Stack technique
+## Ajouter votre photo professionnelle
 
-- **Frontend** : React 19, TypeScript, Vite 6.
-- **Styling** : Tailwind CSS (via CDN).
-- **Icons** : Lucide React.
-- **IA** : Google Gemini API (`gemini-2.5-flash`) via Netlify Function.
-- **Hébergement** : Netlify (recommandé) — `netlify.toml` inclus.
+Par défaut, le Hero affiche un monogramme typographique sobre (`KB`). Pour intégrer votre photo pro :
 
-## 🚀 Démarrage local
+1. Déposez votre photo dans `public/profile-pro.jpg`.
+2. Dans `data/portfolio.ts`, définissez :
+   ```ts
+   export const PROFILE_PHOTO_URL: string | null = '/profile-pro.jpg';
+   ```
+
+## Stack technique
+
+- **Frontend** : React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React.
+- **Backend / Serverless** : Netlify Functions (`netlify/functions/chat.ts`) + `@google/genai`.
+- **Hébergement** : Netlify (avec Deploy Previews automatiques par branche GitHub).
+
+## Démarrage local
 
 ```bash
-git clone https://github.com/ketve76/KBfoliopro.git
-cd KBfoliopro
 npm install
 
-# 1. Copier .env.example en .env et y mettre votre clé Gemini
+# Copier .env.example en .env et renseigner GEMINI_API_KEY pour le chatbot
 cp .env.example .env
 
-# 2. Lancer en local AVEC les fonctions Netlify (chat IA fonctionnel)
-npm run dev       # nécessite netlify-cli : npm i -g netlify-cli
-
-# OU sans les fonctions (chat IA non fonctionnel) :
+# Dev frontend rapide
 npm run dev:vite
+
+# Dev complet avec Netlify Functions (/api/chat)
+npm run dev
+
+# Vérification TypeScript + Build production
+npx tsc --noEmit
+npm run build
 ```
 
-## 🔐 Variables d'environnement
+## Variables d'environnement
 
 | Variable | Portée | Description |
 |---|---|---|
-| `GEMINI_API_KEY` | **Serveur uniquement** | Clé API Google Gemini. À configurer dans Netlify → Site settings → Environment variables. |
-
-> ⚠️ La clé n'est **jamais** injectée dans le bundle client (cf. `vite.config.ts`).
-
-## 📂 Structure
-
-```
-/
-├── netlify/
-│   └── functions/
-│       └── chat.ts          # Endpoint Gemini sécurisé (/api/chat)
-├── components/              # React components
-├── services/
-│   └── geminiService.ts     # Wrapper fetch → /api/chat (zéro clé côté client)
-├── App.tsx
-├── index.html
-├── netlify.toml             # Build config + headers sécurité
-└── vite.config.ts
-```
-
-## 📜 Aspects juridiques
-
-Ce portfolio respecte :
-- **Loi 25 (Québec)** — protection des renseignements personnels.
-- **RGPD (UE)** — droits d'accès, rectification, suppression, portabilité.
-- **LPRPDE (Canada fédéral)** — consentement et information.
-
-Les modaux « Mentions légales » et « Politique de confidentialité » sont accessibles depuis le footer.
-
-## 👤 Auteur
-
-**Kevin Brunez** — Coordonnateur Données & BI @ OIQ · Montréal, Québec.
-LinkedIn : <https://www.linkedin.com/in/kevin-brunez-434121263/>
+| `GEMINI_API_KEY` | **Serveur uniquement** | Clé API Google Gemini configurée dans Netlify → Environment variables. |

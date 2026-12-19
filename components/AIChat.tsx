@@ -1,16 +1,40 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, X, Bot, Sparkles, Loader2, Lock, AlertTriangle, ShieldAlert } from 'lucide-react';
+import {
+  AlertTriangle,
+  Loader2,
+  Lock,
+  MessageSquare,
+  RotateCcw,
+  Send,
+  ShieldAlert,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { sendMessageToGemini } from '../services/geminiService';
 import { ChatMessage } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { AI_QUICK_PROMPTS } from '../data/portfolio';
 
 const AI_CONSENT_KEY = 'kb_ai_chat_consent_v1';
 
-const AIChat: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+interface AIChatProps {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+const getGreeting = (lang: 'fr' | 'en'): ChatMessage => ({
+  role: 'model',
+  text:
+    lang === 'fr'
+      ? "Bonjour. Je suis l’assistant IA de Kevin Brunez. Posez-moi une question sur son rôle à l’OIQ, son architecture multi-LLM, ses projets SaaS ou sa disponibilité."
+      : "Hello. I’m Kevin Brunez’s AI assistant. Ask me about his Data & BI role at OIQ, his hybrid multi-LLM setup, his SaaS products, or advisory availability.",
+  timestamp: new Date(),
+});
+
+const AIChat: React.FC<AIChatProps> = ({ isOpen, onOpenChange }) => {
+  const { lang, t } = useLanguage();
   const [hasConsent, setHasConsent] = useState<boolean>(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Bonjour! Je suis l'assistant virtuel de Kevin. Interrogez-moi sur son parcours, ses compétences Data/IA ou ses projets Web3.", timestamp: new Date() }
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [getGreeting(lang)]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -21,155 +45,306 @@ const AIChat: React.FC = () => {
     setHasConsent(localStorage.getItem(AI_CONSENT_KEY) === 'granted');
   }, []);
 
+  // Update initial greeting automatically if user switches language before chatting
+  useEffect(() => {
+    setMessages((prev) => (prev.length === 1 && prev[0].role === 'model' ? [getGreeting(lang)] : prev));
+  }, [lang]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onOpenChange(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onOpenChange]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isOpen]);
+
   const acceptConsent = () => {
     localStorage.setItem(AI_CONSENT_KEY, 'granted');
     setHasConsent(true);
   };
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  const resetConversation = () => {
+    setMessages([getGreeting(lang)]);
+    setInputText('');
   };
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, isOpen]);
+  const submitMessage = async (text: string) => {
+    const cleaned = text.trim();
+    if (!cleaned || isLoading || isLimitReached) return;
 
-  const handleSend = async () => {
-    if (!inputText.trim() || isLoading || isLimitReached) return;
+    const historyForApi = messages
+      .slice(1) // Exclude initial synthetic greeting
+      .slice(-6)
+      .map((m) => ({ role: m.role, text: m.text }));
 
-    const userMsg: ChatMessage = { role: 'user', text: inputText, timestamp: new Date() };
-    setMessages(prev => [...prev, userMsg]);
-    const sent = inputText;
+    const userMsg: ChatMessage = { role: 'user', text: cleaned, timestamp: new Date() };
+    setMessages((prev) => [...prev, userMsg]);
     setInputText('');
     setIsLoading(true);
 
     try {
-      const { reply, remaining: rem, error, resetIn } = await sendMessageToGemini(sent);
-      const botMsg: ChatMessage = { role: 'model', text: reply, timestamp: new Date() };
-      setMessages(prev => [...prev, botMsg]);
+      const { reply, remaining: rem, error, resetIn } = await sendMessageToGemini(
+        cleaned,
+        historyForApi,
+        lang
+      );
+      setMessages((prev) => [...prev, { role: 'model', text: reply, timestamp: new Date() }]);
       if (typeof rem === 'number') setRemaining(rem);
       if (error && resetIn) setIsLimitReached(true);
     } catch {
-      setMessages(prev => [...prev, { role: 'model', text: "Erreur de connexion au cerveau numérique.", timestamp: new Date() }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'model',
+          text:
+            lang === 'fr'
+              ? 'Impossible de joindre le service IA pour le moment.'
+              : 'Unable to reach the AI service right now.',
+          timestamp: new Date(),
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') handleSend();
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitMessage(inputText);
+    }
   };
 
+  const quickPrompts = t(AI_QUICK_PROMPTS);
+  const showQuickPrompts = hasConsent && messages.length === 1 && !isLoading && !isLimitReached;
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="no-print fixed bottom-5 right-5 z-50 flex flex-col items-end">
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2 bg-cyber-primary text-black px-5 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 transition-all duration-300 relative"
+          type="button"
+          onClick={() => onOpenChange(true)}
+          aria-label={lang === 'fr' ? 'Ouvrir l’assistant IA de Kevin' : 'Open Kevin’s AI assistant'}
+          className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#111114]/95 backdrop-blur-md text-zinc-100 border border-white/[0.14] hover:border-sky-400/60 shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
         >
-          <Bot className="w-6 h-6" />
-          <span>Ask my AI</span>
-          <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+          <span className="w-6 h-6 rounded-full bg-sky-400/15 border border-sky-400/35 flex items-center justify-center text-sky-400">
+            <MessageSquare className="w-3.5 h-3.5" />
+          </span>
+          <span className="text-sm font-medium pr-0.5">
+            {lang === 'fr' ? 'Assistant IA' : 'AI Assistant'}
+          </span>
         </button>
       )}
 
       {isOpen && (
-        <div className="w-[350px] md:w-[400px] h-[500px] bg-[#050505] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 fade-in duration-300">
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-label={lang === 'fr' ? 'Assistant IA de Kevin Brunez' : 'Kevin Brunez AI Assistant'}
+          className="w-[calc(100vw-2.5rem)] sm:w-[400px] h-[520px] max-h-[82vh] bg-[#111114] border border-white/[0.12] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-modal-in"
+        >
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#111] to-[#0a0a0a] p-4 flex justify-between items-center border-b border-white/5">
-            <div className="flex items-center gap-3">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isLimitReached ? 'bg-red-500/20 text-red-500' : 'bg-cyber-secondary/20 text-cyber-secondary'}`}>
-                {isLimitReached ? <AlertTriangle size={16} /> : <Sparkles size={16} />}
+          <div className="px-4 py-3.5 bg-[#0C0C0F] border-b border-white/[0.08] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div
+                className={`w-8 h-8 rounded-lg flex items-center justify-center border ${
+                  isLimitReached
+                    ? 'bg-red-500/10 border-red-500/30 text-red-400'
+                    : 'bg-sky-400/10 border-sky-400/30 text-sky-400'
+                }`}
+              >
+                {isLimitReached ? <AlertTriangle size={15} /> : <Sparkles size={15} />}
               </div>
               <div>
-                <h3 className="text-white font-bold text-sm">Assistant IA de Kevin</h3>
-                <div className="flex items-center gap-2">
-                  <span className={`text-xs flex items-center gap-1 ${isLimitReached ? 'text-red-500' : 'text-green-500'}`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${isLimitReached ? 'bg-red-500' : 'bg-green-500 animate-pulse'}`}></span>
-                    {isLimitReached ? 'Limit Reached' : 'Online'}
+                <h3 className="text-sm font-semibold text-zinc-100 leading-tight">
+                  {lang === 'fr' ? 'Assistant IA · Kevin Brunez' : 'AI Assistant · Kevin Brunez'}
+                </h3>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span
+                    className={`text-[11px] font-mono inline-flex items-center gap-1 ${
+                      isLimitReached ? 'text-red-400' : 'text-emerald-400'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isLimitReached ? 'bg-red-400' : 'bg-emerald-400'
+                      }`}
+                    />
+                    {isLimitReached
+                      ? lang === 'fr'
+                        ? 'Quota atteint'
+                        : 'Quota reached'
+                      : 'Gemini 2.5 Flash'}
                   </span>
                   {remaining !== null && (
-                    <span className="text-[10px] text-gray-600 font-mono border border-white/10 px-1 rounded">
-                      {remaining} left
+                    <span className="text-[10px] text-zinc-400 font-mono px-1.5 py-0.5 rounded bg-white/[0.05]">
+                      {remaining} {lang === 'fr' ? 'restants' : 'left'}
                     </span>
                   )}
                 </div>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white transition-colors">
-              <X size={20} />
-            </button>
+
+            <div className="flex items-center gap-1">
+              {hasConsent && messages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={resetConversation}
+                  aria-label={lang === 'fr' ? 'Réinitialiser la conversation' : 'Reset conversation'}
+                  className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                >
+                  <RotateCcw size={15} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label={lang === 'fr' ? 'Fermer l’assistant IA' : 'Close AI assistant'}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+              >
+                <X size={17} />
+              </button>
+            </div>
           </div>
 
-          {/* Consent gate */}
+          {/* Consent Gate (Law 25 / GDPR) */}
           {!hasConsent ? (
-            <div className="flex-1 overflow-y-auto p-6 bg-black/50 flex flex-col items-center justify-center text-center gap-4">
-              <ShieldAlert className="w-12 h-12 text-cyber-primary" />
-              <h4 className="text-white font-bold">Avant de discuter</h4>
-              <p className="text-gray-400 text-xs leading-relaxed">
-                Vos messages sont transmis à <strong>Google Gemini (États-Unis)</strong> pour générer une réponse.
-                Ils ne sont ni stockés sur ce site, ni utilisés à des fins commerciales par Kevin Brunez.
-                <br /><br />
-                <span className="text-yellow-400">Ne saisissez aucune information sensible</span> (mot de passe, données bancaires, identifiants).
-                <br /><br />
-                En continuant, vous acceptez ce transfert vers Google.
+            <div className="flex-1 overflow-y-auto p-6 bg-[#09090B] flex flex-col items-center justify-center text-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                <ShieldAlert className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-semibold text-zinc-100">
+                {lang === 'fr' ? 'Confidentialité avant de discuter' : 'Privacy Notice Before Chatting'}
+              </h4>
+              <p className="text-zinc-400 text-xs leading-relaxed">
+                {lang === 'fr' ? (
+                  <>
+                    Vos messages sont transmis à <strong className="text-zinc-200">Google Gemini (États-Unis)</strong>{' '}
+                    pour générer une réponse. Ils ne sont pas stockés sur ce site.
+                    <br />
+                    <br />
+                    <span className="text-amber-300">
+                      Ne saisissez aucune donnée sensible ou confidentielle.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Your messages are sent to <strong className="text-zinc-200">Google Gemini (United States)</strong>{' '}
+                    to generate replies. They are not stored on this site.
+                    <br />
+                    <br />
+                    <span className="text-amber-300">
+                      Do not enter sensitive or confidential personal information.
+                    </span>
+                  </>
+                )}
               </p>
               <button
+                type="button"
                 onClick={acceptConsent}
-                className="bg-cyber-primary text-black font-bold px-4 py-2 rounded-lg text-sm hover:bg-cyan-400"
+                className="px-4 py-2 rounded-lg bg-zinc-50 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors cursor-pointer"
               >
-                J'accepte et je discute
+                {lang === 'fr' ? 'J’accepte et je démarre' : 'Accept & Start Chat'}
               </button>
             </div>
           ) : (
             <>
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-black/50">
+              <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#09090B]">
                 {messages.map((msg, idx) => (
-                  <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${
-                      msg.role === 'user'
-                        ? 'bg-cyber-primary text-black rounded-br-none'
-                        : 'bg-[#1a1a1a] text-gray-200 rounded-bl-none border border-white/5'
-                    }`}>
+                  <div
+                    key={idx}
+                    className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  >
+                    <div
+                      className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-line ${
+                        msg.role === 'user'
+                          ? 'bg-zinc-100 text-zinc-950 rounded-br-sm font-medium'
+                          : 'bg-[#16161B] text-zinc-200 rounded-bl-sm border border-white/[0.08]'
+                      }`}
+                    >
                       {msg.text}
                     </div>
                   </div>
                 ))}
+
+                {showQuickPrompts && (
+                  <div className="pt-2 space-y-2">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                      {lang === 'fr' ? 'Questions suggérées' : 'Suggested prompts'}
+                    </p>
+                    <div className="flex flex-col gap-1.5">
+                      {quickPrompts.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => submitMessage(prompt)}
+                          className="text-left text-xs text-zinc-300 hover:text-zinc-50 px-3 py-2 rounded-xl bg-[#111114] border border-white/[0.08] hover:border-sky-400/40 transition-colors cursor-pointer"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-[#1a1a1a] p-3 rounded-2xl rounded-bl-none border border-white/5 flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-cyber-primary" />
-                      <span className="text-xs text-gray-400">Réflexion en cours...</span>
+                    <div className="bg-[#16161B] px-3.5 py-2.5 rounded-2xl rounded-bl-sm border border-white/[0.08] flex items-center gap-2">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400" />
+                      <span className="text-xs text-zinc-400">
+                        {lang === 'fr' ? 'Rédaction...' : 'Drafting...'}
+                      </span>
                     </div>
                   </div>
                 )}
                 <div ref={messagesEndRef} />
               </div>
 
-              <div className="p-4 bg-[#0a0a0a] border-t border-white/5">
+              <div className="p-3.5 bg-[#0C0C0F] border-t border-white/[0.08]">
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
-                    onKeyDown={handleKeyPress}
+                    onKeyDown={handleKeyDown}
                     disabled={isLimitReached}
                     maxLength={1000}
-                    placeholder={isLimitReached ? "Quota journalier atteint" : "Posez une question..."}
-                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-cyber-primary/50 placeholder-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    aria-label={lang === 'fr' ? 'Votre question' : 'Your question'}
+                    placeholder={
+                      isLimitReached
+                        ? lang === 'fr'
+                          ? 'Quota journalier atteint'
+                          : 'Daily quota reached'
+                        : lang === 'fr'
+                          ? 'Posez une question...'
+                          : 'Ask a question...'
+                    }
+                    className="flex-1 bg-[#111114] border border-white/[0.1] rounded-xl px-3.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-sky-400 disabled:opacity-50"
                   />
                   <button
-                    onClick={handleSend}
+                    type="button"
+                    onClick={() => submitMessage(inputText)}
                     disabled={isLoading || !inputText.trim() || isLimitReached}
-                    className={`p-2 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${isLimitReached ? 'bg-red-500/20 text-red-500' : 'bg-cyber-primary text-black hover:bg-cyan-400'}`}
+                    aria-label={lang === 'fr' ? 'Envoyer le message' : 'Send message'}
+                    className={`p-2.5 rounded-xl transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${
+                      isLimitReached
+                        ? 'bg-red-500/15 text-red-400'
+                        : 'bg-zinc-100 text-zinc-950 hover:bg-white'
+                    }`}
                   >
-                    {isLimitReached ? <Lock size={18} /> : <Send size={18} />}
+                    {isLimitReached ? <Lock size={16} /> : <Send size={16} />}
                   </button>
                 </div>
-                <div className="mt-2 text-center flex justify-between px-1">
-                  <span className="text-[10px] text-gray-600">Powered by Gemini · Rate-limited server-side</span>
-                  {isLimitReached && <span className="text-[10px] text-red-500 font-bold">Reset: 24h</span>}
-                </div>
+                <p className="mt-2 text-[10px] font-mono text-zinc-500 text-center">
+                  {lang === 'fr'
+                    ? 'Clé API serveur uniquement · Limité côté serveur'
+                    : 'Server-side API key · Server-enforced rate limit'}
+                </p>
               </div>
             </>
           )}

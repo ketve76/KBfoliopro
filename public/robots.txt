@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kbfoliopro.netlify.app/sitemap.xml
