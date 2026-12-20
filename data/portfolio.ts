@@ -215,7 +215,7 @@ export const ROUTING_TIERS: RoutingTier[] = [
     id: 'fast',
     tierLabel: { fr: 'Niveau 02 · Production Temps Réel', en: 'Tier 02 · Real-Time Production' },
     title: { fr: 'Exécution rapide & intégration produit', en: 'Fast execution & product integration' },
-    models: ['Claude Sonnet / Haiku', 'Gemini 2.5 Flash'],
+    models: ['Claude Sonnet / Haiku', 'Gemini 3 Flash'],
     latencyProfile: { fr: 'Faible latence · API serverless', en: 'Low latency · Serverless API' },
     costProfile: { fr: 'Optimisé coût/débit', en: 'Cost/throughput optimized' },
     useCases: {

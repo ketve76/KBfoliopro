@@ -24,7 +24,7 @@ const STACK_MARQUEE = [
   'Data Governance',
   'SQL & ETL',
   'Claude Opus / Sonnet',
-  'Gemini 2.5 Flash',
+  'Gemini 3 Flash',
   'Gemma 4 · Qwen Local',
   'MCP Servers',
   'Claude Agent SDK',

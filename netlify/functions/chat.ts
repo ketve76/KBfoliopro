@@ -59,11 +59,12 @@ interface RawHistoryItem {
   text?: unknown;
 }
 
-// Live Netlify AI Gateway Gemini models + standard Google AI Studio fallback
+// Live Gemini 3.x models (Netlify AI Gateway + Google AI Studio compatible)
 const MODEL_CANDIDATES = [
   'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
   'gemini-flash-lite-latest',
-  'gemini-2.5-flash',
+  'gemini-3-flash-preview',
 ];
 
 // In-memory rate limit (per serverless instance).
