@@ -53,7 +53,8 @@ const PrivacyPolicy: React.FC<Props> = ({ open, onClose }) => {
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
             <strong className="text-zinc-100">Netlify, Inc.</strong> (United States) — static
-            hosting, serverless functions, and contact form delivery.
+            hosting, serverless functions, Netlify AI Gateway (zero prompt retention), and contact
+            form delivery.
           </li>
           <li>
             <strong className="text-zinc-100">Google LLC</strong> (United States) — Gemini API
@@ -127,7 +128,8 @@ const PrivacyPolicy: React.FC<Props> = ({ open, onClose }) => {
       <ul className="list-disc pl-5 space-y-1.5">
         <li>
           <strong className="text-zinc-100">Netlify, Inc.</strong> (États-Unis) — hébergement du
-          site, fonction serveur et acheminement du formulaire de contact.{' '}
+          site, fonction serveur, Netlify AI Gateway (zéro stockage des prompts) et acheminement du
+          formulaire de contact.{' '}
           <a
             href="https://www.netlify.com/privacy/"
             target="_blank"

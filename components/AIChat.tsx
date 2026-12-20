@@ -37,6 +37,7 @@ const AIChat: React.FC<AIChatProps> = ({ isOpen, onOpenChange }) => {
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [activeModel, setActiveModel] = useState<string | null>(null);
   const [isLimitReached, setIsLimitReached] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -88,13 +89,15 @@ const AIChat: React.FC<AIChatProps> = ({ isOpen, onOpenChange }) => {
     setIsLoading(true);
 
     try {
-      const { reply, remaining: rem, error, resetIn } = await sendMessageToGemini(
+      const { reply, remaining: rem, model, mode, error, resetIn } = await sendMessageToGemini(
         cleaned,
         historyForApi,
         lang
       );
       setMessages((prev) => [...prev, { role: 'model', text: reply, timestamp: new Date() }]);
       if (typeof rem === 'number') setRemaining(rem);
+      if (model) setActiveModel(model);
+      else if (mode === 'fallback') setActiveModel(lang === 'fr' ? 'Synthèse directe' : 'Direct brief');
       if (error && resetIn) setIsLimitReached(true);
     } catch {
       setMessages((prev) => [
@@ -179,7 +182,7 @@ const AIChat: React.FC<AIChatProps> = ({ isOpen, onOpenChange }) => {
                       ? lang === 'fr'
                         ? 'Quota atteint'
                         : 'Quota reached'
-                      : 'Gemini 2.5 Flash'}
+                      : activeModel ?? 'Netlify AI · Gemini'}
                   </span>
                   {remaining !== null && (
                     <span className="text-[10px] text-slate-400 font-mono px-1.5 py-0.5 rounded bg-white/[0.06]">
@@ -341,8 +344,8 @@ const AIChat: React.FC<AIChatProps> = ({ isOpen, onOpenChange }) => {
                 </div>
                 <p className="mt-2 text-[10px] font-mono text-slate-500 text-center">
                   {lang === 'fr'
-                    ? 'Clé API serveur uniquement · Limité côté serveur'
-                    : 'Server-side API key · Server-enforced rate limit'}
+                    ? 'Propulsé par Netlify AI Gateway · Limité côté serveur'
+                    : 'Powered by Netlify AI Gateway · Server-enforced rate limit'}
                 </p>
               </div>
             </>

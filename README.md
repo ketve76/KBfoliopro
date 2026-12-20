@@ -11,7 +11,7 @@ Portfolio bilingue **FR / EN** conçu avec une direction artistique *Executive D
 - **Études de cas structurées** — *Problème → Architecture → Résultat*, galerie clavier (`←` / `→` / `Escape`) et flux « Demander une démo » pré-rempli.
 - **Architecture IA hybride interactive** — démonstration du routage multi-LLM Cloud + Local (Claude, Gemini, Gemma 4, Qwen) et couche MCP.
 - **CV exécutif imprimable / export PDF** — vue dédiée `@media print` directement depuis la barre de navigation.
-- **Assistant IA sécurisé (`/api/chat`)** — Gemini 2.5 Flash côté serveur (`GEMINI_API_KEY` jamais exposée au client), historique multi-tours, prompts suggérés et rate-limit serveur.
+- **Assistant IA sécurisé (`/api/chat`)** — propulsé par **Netlify AI Gateway** (Gemini côté serveur, zéro clé API externe à gérer), historique multi-tours, prompts suggérés, fallback résilient et rate-limit serveur.
 - **Sécurité & conformité Loi 25 / RGPD** — CSP stricte sans `'unsafe-eval'` ni CDN Tailwind, HSTS, formulaire Netlify Forms + honeypot, zéro cookie de tracking.
 
 ## Ajouter votre photo professionnelle
@@ -51,6 +51,4 @@ npm run build
 
 ## Variables d'environnement
 
-| Variable | Portée | Description |
-|---|---|---|
-| `GEMINI_API_KEY` | **Serveur uniquement** | Clé API Google Gemini configurée dans Netlify → Environment variables. |
+En production sur Netlify, **Netlify AI Gateway** injecte automatiquement `GEMINI_API_KEY` et `GOOGLE_GEMINI_BASE_URL` au runtime (aucune clé API externe requise). Pour un usage hors Netlify AI Gateway, définissez `GEMINI_API_KEY` côté serveur uniquement.

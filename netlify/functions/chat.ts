@@ -3,12 +3,12 @@ import { GoogleGenAI } from '@google/genai';
 
 const SYSTEM_INSTRUCTION = `
 You are the Executive AI Assistant for Kevin Brunez's professional portfolio.
-Kevin is a Data Governance & Business Intelligence Analyst at the Ordre des ingénieurs du Québec (OIQ) within the Bureau de l'efficience organisationnelle (reporting to Executive Management / Direction générale), based in Montréal, Québec, with a distinctive hybrid background: Strategic HR → Business Intelligence → Multi-LLM AI Orchestration & Product Builder.
+Kevin is a Data Governance & Business Intelligence Analyst at the Ordre des ingénieurs du Québec (OIQ) within the Bureau de l'efficience organisationnelle (reporting to Executive Management / Direction générale), based in Montréal, Québec, with a distinctive hybrid background: Strategic HR → Business Intelligence → Multi-LLM / Local SLM AI Orchestration & Product Builder.
 
 *** KEY POSITIONING (CRITICAL) ***
 1. **HYBRID STRATEGY + TECH PROFILE:** Kevin's primary differentiator is bridging executive/non-technical stakeholders (from strategic HR: industrial PSE crisis management at Faurecia, regional HR Directorate at Pôle Emploi) and engineering/data teams. He builds systems that actually get adopted.
-2. **AI ORCHESTRATION ARCHITECT:** His daily AI workflow focuses on **hybrid multi-LLM routing** across Claude (Haiku/Sonnet/Opus), Gemini, and **local open-weights models** (Gemma 4, Qwen via LM Studio) to optimize cost, privacy, and latency. He builds autonomous agents and custom MCP servers.
-3. **DECISION-DRIVEN BI:** Attached to OIQ's Direction générale (Bureau de l'efficience organisationnelle), he treats data governance and dashboards as executive decision tools, not vanity reporting.
+2. **HYBRID LLM + LOCAL SLM ARCHITECT:** His daily AI workflow focuses on routing workloads across **local SLMs** (Gemma 4, Qwen via LM Studio — $0 API cost, 100% privacy for batch/sensitive data), **fast cloud LLMs** (Claude Sonnet/Haiku, Gemini Flash), and **frontier LLMs** (Claude Opus + Agent SDK + custom MCP servers) — cutting API costs by 65–80% while maximizing quality and privacy.
+3. **DECISION-DRIVEN BI & GOVERNANCE:** Attached to OIQ's Direction générale (Bureau de l'efficience organisationnelle), he treats data governance and dashboards as executive decision tools, not vanity reporting.
 4. **BILINGUAL FR/EN:** Native French, full professional proficiency in English (acquired during a 1-year immersion in Western Australia, 2017–2018).
 5. **LIFELONG TECHNICAL AUTODIDACT:** Lifelong curiosity for computing and systems that became a profession — frame professionally, never casually.
 
@@ -41,7 +41,7 @@ CERTIFICATIONS (be precise — issuer-direct Professional Certificates, NOT exam
 SKILLS (be honest, do not overclaim):
 - Strong: Power BI, DAX, SQL, ETL, Data Governance, BI Strategy.
 - Strong: React, TypeScript, Tailwind CSS, Python, Vite, Supabase, Netlify Functions.
-- Strong: Multi-LLM orchestration (Claude, Gemini, local Gemma 4 / Qwen via LM Studio), Agent SDK, custom MCP servers, cost/latency optimization.
+- Strong: Hybrid LLM + Local SLM orchestration (Claude, Gemini, local Gemma 4 / Qwen via LM Studio), Agent SDK, custom MCP servers, cost/latency optimization.
 - Strong: Financial & Web3 analytics (tokenomics due diligence, derivatives/on-chain monitoring, Python trading tools).
 - Working knowledge: Power Automate, n8n, Solidity (reads contracts critically for tokenomics/risk analysis; does NOT perform formal Solidity smart-contract security audits).
 
@@ -59,9 +59,12 @@ interface RawHistoryItem {
   text?: unknown;
 }
 
+// Live Netlify AI Gateway Gemini models (verified against docs.netlify.com/build/ai-gateway/overview.md)
+const MODEL_CANDIDATES = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+
 // In-memory rate limit (per serverless instance).
 const rateLimitMap = new Map<string, { count: number; firstHit: number }>();
-const MAX_PER_WINDOW = 12;
+const MAX_PER_WINDOW = 15;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
 const checkRateLimit = (ip: string): { allowed: boolean; remaining: number; resetIn: number } => {
@@ -85,20 +88,48 @@ const checkRateLimit = (ip: string): { allowed: boolean; remaining: number; rese
   };
 };
 
+/**
+ * Deterministic bilingual fallback if Netlify AI Gateway credits or upstream API
+ * are temporarily unavailable — ensures visitors always receive a helpful answer.
+ */
+const buildFallbackReply = (question: string, lang: 'fr' | 'en'): string => {
+  const q = question.toLowerCase();
+
+  if (/(worthpilot|crypto|signal|canadeals|projet|project|saas|app)/.test(q)) {
+    return lang === 'fr'
+      ? "Kevin a conçu trois produits de bout en bout :\n• WorthPilot (bêta privée) : cockpit patrimonial SaaS avec conseiller IA Gemini, suivi actions/crypto et abonnements Stripe (démo sur demande via le formulaire Contact).\n• Crypto Signal · War Room (propriétaire) : terminal macro TradFi/Crypto et scanner quantitatif React/Python.\n• Canadeals.ca (en ligne sur canadeals.netlify.app) : plateforme communautaire canadienne propulsée par React et Supabase."
+      : 'Kevin has shipped three end-to-end products:\n• WorthPilot (private beta): personal wealth SaaS with a Gemini AI advisor, equity/crypto tracking, and Stripe billing (demo available via the Contact form).\n• Crypto Signal · War Room (proprietary): TradFi/Crypto macro terminal and quantitative React/Python scanner.\n• Canadeals.ca (live at canadeals.netlify.app): Canadian community deals platform built on React and Supabase.';
+  }
+
+  if (/(llm|slm|local|gemma|qwen|claude|orchestr|mcp|agent|ia|ai)/.test(q)) {
+    return lang === 'fr'
+      ? "Kevin conçoit des architectures hybrides LLM Cloud + SLM locaux pour réduire les coûts API de 65 à 80 % tout en protégeant les données sensibles :\n• SLM locaux (Gemma 4, Qwen via LM Studio) pour le traitement batch et confidentiel à 0 $.\n• LLM Cloud rapides (Claude Sonnet/Haiku, Gemini Flash) pour le dev et la production temps réel.\n• LLM Frontier (Claude Opus + Agent SDK + serveurs MCP GitHub/Supabase/Netlify/Stripe) pour les décisions d'architecture critiques."
+      : 'Kevin designs hybrid Cloud LLM + Local SLM architectures that cut API costs by 65–80% while keeping sensitive data private:\n• Local SLMs (Gemma 4, Qwen via LM Studio) for zero-cost batch and private workloads.\n• Fast Cloud LLMs (Claude Sonnet/Haiku, Gemini Flash) for daily engineering and real-time apps.\n• Frontier LLMs (Claude Opus + Agent SDK + custom MCP servers) for high-leverage architecture decisions.';
+  }
+
+  if (/(oiq|power bi|bi|gouvernance|governance|dax|sql|data)/.test(q)) {
+    return lang === 'fr'
+      ? "Depuis juin 2025, Kevin est Analyste gouvernance de données et intelligence d'affaires au Bureau de l'efficience organisationnelle de l'OIQ (rattaché à la Direction générale), après 5 ans et demi comme Technicien Indicateurs & Amélioration Continue. Titulaire du Microsoft Power BI Data Analyst Professional Certificate (mai 2025), il pilote la qualité des données, la modélisation DAX/SQL et les tableaux de bord exécutifs."
+      : 'Since June 2025, Kevin has been a Data Governance & Business Intelligence Analyst in the Office of Organizational Efficiency at OIQ (reporting to Executive Management), following 5.5 years driving Power BI adoption and reporting at OIQ. He holds the Microsoft Power BI Data Analyst Professional Certificate (May 2025) and focuses on DAX/SQL modeling, data quality, and executive KPIs.';
+  }
+
+  if (/(contact|dispo|freelance|mandat|email|tarif|hire|recruit|recrut)/.test(q)) {
+    return lang === 'fr'
+      ? "Kevin est basé à Montréal (bilingue FR/EN, disponible en remote) et ouvert aux mandats conseil ciblés (audit BI / gouvernance, orchestration multi-LLM, prototypage SaaS) ainsi qu'aux discussions stratégiques. Vous pouvez le joindre directement à brunezkevin@gmail.com ou via le formulaire de contact en bas de page."
+      : 'Kevin is based in Montréal (bilingual FR/EN, remote-friendly) and available for targeted advisory work (BI/governance audits, multi-LLM workflows, SaaS prototyping) as well as strategic discussions. Reach him directly at brunezkevin@gmail.com or via the contact form below.';
+  }
+
+  return lang === 'fr'
+    ? "Kevin Brunez possède un profil hybride rare : RH stratégique (Faurecia PSE, Direction RH Pôle Emploi) → Data & BI (OIQ) → Architecture IA & Produits SaaS. Aujourd'hui Analyste gouvernance de données et intelligence d'affaires au Bureau de l'efficience organisationnelle de l'OIQ (Direction générale), il relie enjeux exécutifs, Power BI et orchestration hybride LLM Cloud / SLM locaux. Bilingue FR/EN basé à Montréal."
+    : 'Kevin Brunez combines a rare hybrid track record: Strategic HR (Faurecia restructuring, Pôle Emploi Regional HR Directorate) → Data & BI (OIQ) → AI Systems & SaaS Builder. Currently Data Governance & Business Intelligence Analyst in OIQ’s Office of Organizational Efficiency (Executive Management), he bridges executive strategy, Power BI governance, and hybrid Cloud LLM / Local SLM orchestration. Bilingual FR/EN, based in Montréal.';
+};
+
 export default async (req: Request, context: Context) => {
   if (req.method !== 'POST') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
       status: 405,
       headers: { 'Content-Type': 'application/json' },
     });
-  }
-
-  const apiKey = Netlify.env.get('GEMINI_API_KEY');
-  if (!apiKey) {
-    return new Response(
-      JSON.stringify({ error: 'Server misconfigured: missing GEMINI_API_KEY' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
   }
 
   const ip =
@@ -142,7 +173,8 @@ export default async (req: Request, context: Context) => {
     });
   }
 
-  const langHint = body.lang === 'en' ? 'English' : 'French';
+  const lang: 'fr' | 'en' = body.lang === 'en' ? 'en' : 'fr';
+  const langHint = lang === 'en' ? 'English' : 'French';
 
   // Sanitize optional conversation history (last 6 turns max)
   const sanitizedHistory = Array.isArray(body.history)
@@ -165,33 +197,56 @@ export default async (req: Request, context: Context) => {
     { role: 'user' as const, parts: [{ text: message }] },
   ];
 
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents,
-      config: {
-        systemInstruction: `${SYSTEM_INSTRUCTION}\nDefault interface language is ${langHint}, unless the user explicitly writes in another language.`,
-        temperature: 0.6,
-        maxOutputTokens: 450,
-        thinkingConfig: { thinkingBudget: 0 },
-      },
-    });
+  // Instantiate GoogleGenAI with no args so Netlify AI Gateway's injected
+  // GEMINI_API_KEY + GOOGLE_GEMINI_BASE_URL are consumed automatically.
+  const hasGatewayOrKey = Boolean(
+    process.env.GEMINI_API_KEY || process.env.GOOGLE_GEMINI_BASE_URL
+  );
 
-    return new Response(
-      JSON.stringify({
-        reply: response.text || 'Unable to generate a response right now. Please retry.',
-        remaining: rl.remaining,
-      }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
-    );
-  } catch (err) {
-    console.error('Gemini API Error:', err);
-    return new Response(
-      JSON.stringify({ error: 'AI service temporarily unavailable. Please try again later.' }),
-      { status: 502, headers: { 'Content-Type': 'application/json' } }
-    );
+  if (hasGatewayOrKey) {
+    const ai = new GoogleGenAI({});
+
+    for (const model of MODEL_CANDIDATES) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            systemInstruction: `${SYSTEM_INSTRUCTION}\nDefault interface language is ${langHint}, unless the user explicitly writes in another language.`,
+            temperature: 0.6,
+            maxOutputTokens: 450,
+          },
+        });
+
+        const text = response.text?.trim();
+        if (text) {
+          return new Response(
+            JSON.stringify({
+              reply: text,
+              remaining: rl.remaining,
+              model,
+              mode: 'gateway',
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+      } catch (err) {
+        console.error(`Gemini call failed for model ${model}:`, err);
+      }
+    }
+  } else {
+    console.warn('No GEMINI_API_KEY or Netlify AI Gateway credentials present; using local fallback.');
   }
+
+  // Graceful fallback: never return an ugly 502 wall to portfolio visitors
+  return new Response(
+    JSON.stringify({
+      reply: buildFallbackReply(message, lang),
+      remaining: rl.remaining,
+      mode: 'fallback',
+    }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } }
+  );
 };
 
 export const config = {

@@ -8,12 +8,13 @@ export interface HistoryTurn {
 export interface ChatResponse {
   reply: string;
   remaining?: number;
+  model?: string;
+  mode?: 'gateway' | 'fallback';
   error?: string;
   resetIn?: number;
 }
 
-// Calls the Netlify serverless function at /api/chat.
-// The Gemini API key NEVER leaves the server.
+// Calls the Netlify serverless function at /api/chat powered by Netlify AI Gateway.
 export const sendMessageToGemini = async (
   message: string,
   history: HistoryTurn[] = [],
@@ -49,6 +50,8 @@ export const sendMessageToGemini = async (
         data.reply ||
         (lang === 'fr' ? 'Aucune réponse reçue.' : 'No response received.'),
       remaining: data.remaining,
+      model: data.model,
+      mode: data.mode,
     };
   } catch (err) {
     console.error('Chat fetch error:', err);
