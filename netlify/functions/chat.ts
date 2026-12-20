@@ -59,8 +59,12 @@ interface RawHistoryItem {
   text?: unknown;
 }
 
-// Live Netlify AI Gateway Gemini models (verified against docs.netlify.com/build/ai-gateway/overview.md)
-const MODEL_CANDIDATES = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+// Live Netlify AI Gateway Gemini models + standard Google AI Studio fallback
+const MODEL_CANDIDATES = [
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-2.5-flash',
+];
 
 // In-memory rate limit (per serverless instance).
 const rateLimitMap = new Map<string, { count: number; firstHit: number }>();
@@ -111,6 +115,18 @@ const buildFallbackReply = (question: string, lang: 'fr' | 'en'): string => {
     return lang === 'fr'
       ? "Depuis juin 2025, Kevin est Analyste gouvernance de données et intelligence d'affaires au Bureau de l'efficience organisationnelle de l'OIQ (rattaché à la Direction générale), après 5 ans et demi comme Technicien Indicateurs & Amélioration Continue. Titulaire du Microsoft Power BI Data Analyst Professional Certificate (mai 2025), il pilote la qualité des données, la modélisation DAX/SQL et les tableaux de bord exécutifs."
       : 'Since June 2025, Kevin has been a Data Governance & Business Intelligence Analyst in the Office of Organizational Efficiency at OIQ (reporting to Executive Management), following 5.5 years driving Power BI adoption and reporting at OIQ. He holds the Microsoft Power BI Data Analyst Professional Certificate (May 2025) and focuses on DAX/SQL modeling, data quality, and executive KPIs.';
+  }
+
+  if (/(certif|dipl|master|licence|cesi|havre|meta|microsoft|pl-300|formation|education|etude|étude)/.test(q)) {
+    return lang === 'fr'
+      ? "Côté formation et certifications :\n• Diplômes : Master Développement des RH (CESI, 2015–2016) et Licence AES Éco-Gestion (Université du Havre, 2011–2013).\n• Certifications professionnelles (programmes complets 6+ mois) : Microsoft Power BI Data Analyst (mai 2025) et Meta Front-End Developer (juin 2024), ainsi que les modules Data Modeling et ETL in Power BI (Microsoft, 2024).\n• Veille active auprès de Mila (Institut québécois d'IA) et des écosystèmes Web3."
+      : 'Education & verified credentials:\n• Degrees: Master’s in HR Development (CESI, France, 2015–2016) and Bachelor’s in Economics & Management / AES (Université du Havre, 2011–2013).\n• Professional Certificates (6+ month capstone programs): Microsoft Power BI Data Analyst (May 2025) and Meta Front-End Developer (June 2024), plus Microsoft Data Modeling & ETL in Power BI (2024).\n• Active follower of Mila (Québec AI Institute) and Web3 analytics ecosystems.';
+  }
+
+  if (/(rh|hr|faurecia|pse|pole emploi|pôle emploi|austral|perth|anglais|english|bilingu)/.test(q)) {
+    return lang === 'fr'
+      ? "Avant de pivoter vers la Data et l'IA à l'OIQ, Kevin a bâti une solide expérience RH stratégique en France : Généraliste RH chez Faurecia Interior Systems (support au CODIR et pilotage opérationnel d'un PSE en contexte industriel) puis Chargé de Développement Professionnel & Recrutement à la Direction RH Nord-Ouest de Pôle Emploi. Il a également passé un an en immersion en Australie de l'Ouest (PVT, jusqu'à Bar Manager), lui offrant un bilinguisme professionnel complet FR/EN."
+      : 'Before pivoting into Data & AI at OIQ, Kevin built a strong strategic HR foundation in France: HR Generalist at Faurecia Interior Systems (supporting CODIR and co-leading an industrial restructuring plan) and Professional Development & Recruitment Specialist at Pôle Emploi’s Northwest Regional HR Directorate. He also completed a full-year Working Holiday immersion in Western Australia (progressing to Bar Manager), achieving full professional FR/EN bilingualism.';
   }
 
   if (/(contact|dispo|freelance|mandat|email|tarif|hire|recruit|recrut)/.test(q)) {
@@ -200,7 +216,10 @@ export default async (req: Request, context: Context) => {
   // Instantiate GoogleGenAI with no args so Netlify AI Gateway's injected
   // GEMINI_API_KEY + GOOGLE_GEMINI_BASE_URL are consumed automatically.
   const hasGatewayOrKey = Boolean(
-    process.env.GEMINI_API_KEY || process.env.GOOGLE_GEMINI_BASE_URL
+    Netlify.env.get('GEMINI_API_KEY') ||
+      Netlify.env.get('GOOGLE_GEMINI_BASE_URL') ||
+      process.env.GEMINI_API_KEY ||
+      process.env.GOOGLE_GEMINI_BASE_URL
   );
 
   if (hasGatewayOrKey) {
