@@ -7,7 +7,6 @@ import {
   Cpu,
   Layers,
   ShieldCheck,
-  Sparkles,
   Workflow,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -15,6 +14,7 @@ import { CAPABILITY_PILLARS, MCP_INTEGRATIONS, ROUTING_TIERS } from '../data/por
 import SpotlightCard from './SpotlightCard';
 import Reveal from './Reveal';
 import Magnetic from './Magnetic';
+import LlmSlmFlowDiagram from './LlmSlmFlowDiagram';
 
 const PILLAR_ICONS = [BarChart3, Cpu, Blocks];
 const PILLAR_SPOTLIGHTS = [
@@ -208,91 +208,18 @@ const Capabilities: React.FC = () => {
               </h2>
               <p className="text-slate-400 text-base leading-relaxed">
                 {lang === 'fr'
-                  ? 'Au quotidien, j’orchestre un routage multi-LLM combinant inférence locale open-source et APIs frontier, relié à mes outils métier via des serveurs MCP.'
-                  : 'Every day, I run a multi-LLM routing workflow pairing local open-weights inference with frontier APIs, wired into operational tools via MCP servers.'}
+                  ? 'Au quotidien, j’orchestre un routage hybride entre LLM Cloud (Claude, Gemini) et SLM locaux (Gemma 4, Qwen) pour réduire drastiquement les coûts API et préserver la confidentialité.'
+                  : 'Every day, I orchestrate hybrid routing between Cloud LLMs (Claude, Gemini) and Local SLMs (Gemma 4, Qwen) to slash API costs while keeping sensitive data strictly local.'}
               </p>
             </div>
           </Reveal>
 
-          {/* Animated Visual Routing Pipeline Schematic */}
+          {/* Interactive Animated LLM Cloud <-> Local SLM Flow Diagram */}
           <Reveal delayMs={80}>
-            <div className="mb-6 p-4 sm:p-5 rounded-2xl glass-panel flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
-              {/* Node 1: Input */}
-              <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#05070D]/90 border border-white/[0.09] shrink-0">
-                <span className="w-2 h-2 rounded-full bg-slate-400" />
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    {lang === 'fr' ? 'Entrée' : 'Input'}
-                  </p>
-                  <p className="text-xs sm:text-sm font-medium text-white">
-                    {lang === 'fr' ? 'Tâche / Workflow / Donnée' : 'Task / Workflow / Dataset'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Animated SVG Data Bus 1 */}
-              <div className="hidden md:flex flex-1 items-center" aria-hidden="true">
-                <svg viewBox="0 0 120 12" className="w-full h-3 overflow-visible">
-                  <line x1="0" y1="6" x2="120" y2="6" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                  <line
-                    x1="0"
-                    y1="6"
-                    x2="120"
-                    y2="6"
-                    stroke="#38BDF8"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="animate-dash-stream"
-                  />
-                </svg>
-              </div>
-
-              {/* Node 2: Router */}
-              <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/[0.16] to-indigo-500/[0.16] border border-sky-400/40 shrink-0 shadow-[0_0_28px_-10px_rgba(56,189,248,0.65)]">
-                <Sparkles className="w-4 h-4 text-sky-300 shrink-0" />
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
-                    {lang === 'fr' ? 'Routage actif' : 'Active Router'}
-                  </p>
-                  <p className="text-xs sm:text-sm font-semibold text-white">
-                    {lang === 'fr' ? 'Coût × Sensibilité × Complexité' : 'Cost × Privacy × Complexity'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Animated SVG Data Bus 2 */}
-              <div className="hidden md:flex flex-1 items-center" aria-hidden="true">
-                <svg viewBox="0 0 120 12" className="w-full h-3 overflow-visible">
-                  <line x1="0" y1="6" x2="120" y2="6" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                  <line
-                    x1="0"
-                    y1="6"
-                    x2="120"
-                    y2="6"
-                    stroke="#818CF8"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="animate-dash-stream"
-                  />
-                </svg>
-              </div>
-
-              {/* Node 3: Active Destination */}
-              <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#05070D]/90 border border-white/[0.14] shrink-0">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400" />
-                </span>
-                <div>
-                  <p className={`font-mono text-[10px] uppercase tracking-wider ${telemetry.accentText}`}>
-                    {lang === 'fr' ? 'Cible sélectionnée' : 'Selected Target'}
-                  </p>
-                  <p className="text-xs sm:text-sm font-semibold text-white">
-                    {t(telemetry.shortNode)}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <LlmSlmFlowDiagram
+              selectedTier={selectedTierId}
+              onSelectTier={setSelectedTierId}
+            />
           </Reveal>
 
           {/* Interactive 3-tier routing board */}
